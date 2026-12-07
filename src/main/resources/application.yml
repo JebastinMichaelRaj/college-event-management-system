@@ -1,0 +1,44 @@
+# All environment-specific values come from environment variables (see .env.example).
+# DB_USERNAME and DB_PASSWORD intentionally have no defaults, so nothing secret lives in the repo.
+spring:
+  application:
+    name: college-event-management-system
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/college_events?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # update = Hibernate creates/updates tables from the entities (default).
+      # Use "none" if you prefer to create the schema yourself with sql/schema.sql.
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-message: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+
+app:
+  seed:
+    # Demo data is inserted only when the users table is empty.
+    enabled: ${SEED_ENABLED:true}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@123}
+    organizer-password: ${SEED_ORGANIZER_PASSWORD:Organizer@123}
+    student-password: ${SEED_STUDENT_PASSWORD:Student@123}
